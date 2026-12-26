@@ -79,7 +79,7 @@ function grip(s,Qt,O,a,G,tool,pole,w){const g=O.clone().add(G.clone().applyQuate
  setW(bn['hand_'+s],q,w);spin(s,q,w);const b=Q().setFromAxisAngle(a,-RL[s]);tool.quaternion.copy(b);tool.position.copy(G).sub(G.clone().applyQuaternion(b))}
 const FA={l:V(-.147,.111,-.186).normalize(),r:V(.145,.109,-.183).normalize()};
 /* the beat at the anvil: three full blows, two light taps while he turns the iron */
-const BEAT=5.6,BL=[[.95,1],[2.05,1],[3.15,1],[3.78,.26],[4.12,.20]],YW=.30,IRON=V(-.040,1.092,.812).applyAxisAngle(V(0,1,0),-YW),TU={lr:0,ld:[-.60,-.08,.80],lp:[.62,.60,.05],b0:.80,b1:.25,a0:-.06,a1:2.0,p1:[-.52,1.42,.42],p2:[-.43,1.60,.10],rp:[-.80,.80,-.15,.45]};
+const BEAT=5.6,BL=[[.95,1],[2.05,1],[3.15,1],[3.78,.26],[4.12,.20]],YW=.30,IRON=V(-.040,1.056,.812).applyAxisAngle(V(0,1,0),-YW),TU={lr:0,ld:[-.60,-.08,.80],lp:[.62,.60,.05],b0:.36,b1:.15,a0:-.02,a1:2.0,p1:[-.52,1.42,.42],p2:[-.43,1.60,.10],rp:[-.80,.80,-.15,.45]};
 const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 /* height of the hammer: 0 on the iron, 1 behind his ear */
 function lift(t){t=((t%BEAT)+BEAT)%BEAT;let i=BL.findIndex(b=>t<b[0]);const n=i<0?[BL[0][0]+BEAT,BL[0][1]]:BL[i],p=i<0?BL[BL.length-1]:i?BL[i-1]:[BL[BL.length-1][0]-BEAT,BL[BL.length-1][1]],g=n[0]-p[0],x=t-p[0],a=n[1],dn=a>.5?.235:.12,up=Math.max(.12,g-dn-(a>.5?.13:.03)),bounce=p[1]*.13;
