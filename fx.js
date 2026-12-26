@@ -9,7 +9,7 @@ const li=(x,y,r,k,c)=>[x,y,r,k,...c.split(',').map(Number)];
 const MOOD={day:{},night:{nite:1,mul:[.36,.44,.62],tint:[.64,.72,.92],fog:[.12,.17,.26],amt:.30,wind:.7,sea:.8,ray:0},storm:{nite:.72,rain:1,mul:[.42,.50,.60],tint:[.70,.77,.86],fog:[.25,.30,.36],amt:.42,wind:2.0,sea:1.9,ray:0}};
 const MOON={village:[.40,.10],lighthouse:[.42,.13],meadow:[.62,.12],orchard:[.10,.10],beekeeper:[.62,.12],overlook:[.62,.12],lake:[.40,.13],island:[.30,.11],smithy:[.21,.07],crossroads:[.80,.10],mill:[.30,.13],marsh:[.30,.11],wood:[0,0],yard:[.62,.10],plein:[.20,.06],haven:[.3,.06]};
 let flash=0,nextFlash=4;
-const DEF={tint:[.93,.96,.97],fog:[.70,.76,.80],amt:.62};
+const CK=k=>k==='plein'&&window.__markt?{...CFG.plein,fog:[.98,.84,.68],tint:[1,1,1],amt:.10}:CFG[k];const DEF={tint:[.93,.96,.97],fog:[.70,.76,.80],amt:.62};
 const CFG={
  village:{part:'leaf',ls:[60,430,40,130],sea:.6,L:[li(1410,445,330,1,F),li(530,330,260,.5,LA),li(1364,235,280,.5,LA),li(592,393,130,.15,LA),li(1255,293,140,.15,LA)],smoke:[[556,86],[572,86]]},
  beekeeper:{L:[li(424,370,300,.5,LA),li(128,410,140,.15,LA),li(502,420,140,.15,LA)],smoke:[[548,96]]},
@@ -115,7 +115,7 @@ void main(){
  float coc=dof*smoothstep(.05,.34,abs(d-foc));
  /* characters */
  vec4 a=texture2D(ac,v);
- if(a.a>.002){vec2 U0=uv*vec2(W_,H_);float fy=0.,hs_=0.;for(int i=0;i<4;i++)if(A_[i].z>0.&&abs(U0.x-A_[i].x)<A_[i].y&&A_[i].z>fy&&U0.y<A_[i].z+30.){fy=A_[i].z;hs_=A_[i].w;}
+ if(a.a>.002){vec2 U0=uv*vec2(W_,H_);float fy=0.,hs_=0.;for(int i=0;i<4;i++)if(A_[i].z>0.&&abs(U0.x-A_[i].x)<A_[i].y&&A_[i].z>fy&&U0.y<A_[i].z+30.&&U0.y>A_[i].z-A_[i].w*1.3){fy=A_[i].z;hs_=A_[i].w;}
   if(fy>0.){float by=texture2D(oc,q).r*1160.;float hid=smoothstep(12.,24.,by-fy)*step(U0.y,fy+5.);
    /* grass and flowers reach over the boots */
    float up=(fy-U0.y)/max(hs_,1.);float gr=fo*smoothstep(.02,.10,texture2D(bg,q).g-texture2D(bg,q).b);float bl=n(vec2(P.x*.42,P.y*.05+3.))*.75+n(vec2(P.x*.9,2.))*.35;hid=max(hid,gr*.85*smoothstep(.62,.85,a.a)*smoothstep(-.050,.010,up)*smoothstep(.042*bl+.010,.018*bl,up));a*=1.-hid;}}
@@ -184,10 +184,10 @@ const X={ZOOM,CFG,get on(){return ready},
  floor(k,x,y){const d=BM[k];if(!d)return y;const c=Math.max(0,Math.min(383,x/4|0)),r=Math.max(0,Math.min(255,y/4|0));let v=0;for(let i=-3;i<4;i++)v=Math.max(v,d[r*384+Math.max(0,Math.min(383,c+i))]);return Math.max(y,v)},
  prefetch(k){if(ready)hd(k)},
  /* the lamps that reach a figure at x,y: direction (right, up, towards you) and colour */
- lightsAt(k,x,y,dyn){const c=CFG[k]||{},d=X.depth(k,x,Math.min(H-2,y+60)),o=[];for(const l of[...(c.L||[]),...(dyn||[])]){const dx=l[0]-x,dy=y-l[1],r=Math.hypot(dx,dy)/(l[2]*1.35);if(r>=1)continue;const f=(1-r)*(1-r)*(.35+1.1*l[3])*(1+(l[3]>.3&&!still?Math.sin(performance.now()*.011+l[0])*.10*l[3]:0)),z=l[7]!==undefined?l[7]:(X.depth(k,l[0],l[1])-d)*1.4+.15,n=Math.hypot(dx/l[2],dy/l[2],z)||1;o.push([dx/l[2]/n,dy/l[2]/n,z/n,l[4]*f,l[5]*f,l[6]*f,f,l[8]!==undefined])}return o.sort((a,b)=>b[6]-a[6]).slice(0,4)},
- amb(k,m){const c={...DEF,...CFG[k],...(m&&m!=='day'?MOOD[m]:{})};return{fog:c.fog,tint:c.tint}},
+ lightsAt(k,x,y,dyn){const c=CK(k)||{},d=X.depth(k,x,Math.min(H-2,y+60)),o=[];for(const l of[...(c.L||[]),...(dyn||[])]){const dx=l[0]-x,dy=y-l[1],r=Math.hypot(dx,dy)/(l[2]*1.35);if(r>=1)continue;const f=(1-r)*(1-r)*(.35+1.1*l[3])*(1+(l[3]>.3&&!still?Math.sin(performance.now()*.011+l[0])*.10*l[3]:0)),z=l[7]!==undefined?l[7]:(X.depth(k,l[0],l[1])-d)*1.4+.15,n=Math.hypot(dx/l[2],dy/l[2],z)||1;o.push([dx/l[2]/n,dy/l[2]/n,z/n,l[4]*f,l[5]*f,l[6]*f,f,l[8]!==undefined])}return o.sort((a,b)=>b[6]-a[6]).slice(0,4)},
+ amb(k,m){const c={...DEF,...CK(k),...(m&&m!=='day'?MOOD[m]:{})};return{fog:c.fog,tint:c.tint}},
  snap(x){camX=still?0:-(x/W-.5)*2*PAR/W},
- render(k,bg,actor,under,o){if(!ready||!X.has(k))return false;const M=o.mood&&o.mood!=='day'?(o.inside?{nite:o.mood==='night'?.30:.35,mul:[.45,.52,.72],wind:o.mood==='storm'&&!o.fixed?.6:0}:MOOD[o.mood]):{},c0=CFG[k]||{},c={...DEF,...c0,...M};if(M.sea)c.sea=(c0.sea||0)*M.sea;if(k==='wood'&&o.mood!=='day')c.mul=c.mul.map(v=>Math.min(1,v*1.7));
+ render(k,bg,actor,under,o){if(!ready||!X.has(k))return false;const M=o.mood&&o.mood!=='day'?(o.inside?{nite:o.mood==='night'?.30:.35,mul:[.45,.52,.72],wind:o.mood==='storm'&&!o.fixed?.6:0}:MOOD[o.mood]):{},c0=CK(k)||{},c={...DEF,...c0,...M};if(M.sea)c.sea=(c0.sea||0)*M.sea;if(k==='wood'&&o.mood!=='day')c.mul=c.mul.map(v=>Math.min(1,v*1.7));
   if(o.mood==='storm'){if(o.t>nextFlash||nextFlash>o.t+40){nextFlash=o.t+5+Math.random()*9;flash=1;X.onflash&&X.onflash()}flash*=.90;if(flash<.02)flash=0}else flash=0;
   const up=(n,i,m,mip)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,tex[n]);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);if(m)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,m);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(n==='nr'?[128,128,30,255]:[0,0,0,255]));
    if(G2){if(mip)g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,mip?g.LINEAR_MIPMAP_LINEAR:g.LINEAR)}};
@@ -200,7 +200,7 @@ const X={ZOOM,CFG,get on(){return ready},
   LL.forEach((l,i)=>{const dyn=dy.includes(l);a.set(l.slice(0,4),i*4);b.set(l.slice(4,7),i*3);z.set([X.depth(k,l[0],dyn&&l[8]||l[1])+(dyn?.10:.03),dyn?1:0],i*2)});
   const Wd=cv.width,Hd=cv.height,A=rt('a',Wd,Hd),w1=Math.max(2,Wd>>2),h1=Math.max(2,Hd>>2),B=rt('b',w1,h1),B2=rt('b2',w1,h1),w2=Math.max(2,Wd>>4),h2=Math.max(2,Hd>>4),D=rt('d',w2,h2),D2=rt('d2',w2,h2);
   g.bindFramebuffer(g.FRAMEBUFFER,A.f);g.viewport(0,0,Wd,Hd);
-  g.uniform1f(u.t,o.t%3600);g.uniform1f(u.cam,cam);g.uniform1f(u.fogA,c.amt*(o.won?.12:1));const WV=k==='haven'?.12:k==='lighthouse'&&alt(k)?.38:1;g.uniform1f(u.won,o.won&&o.out?WV:0);g.uniform1f(u.ray,c.ray?1:0);g.uniform1f(u.dark,o.dark||0);g.uniform1f(u.flick,still?0:1);g.uniform1f(u.out_,o.out?1:0);g.uniform1f(u.dof,o.dof||0);g.uniform1f(u.foc,X.depth(k,o.torch[0],Math.min(H-2,o.torch[1]+120)));
+  g.uniform1f(u.t,o.t%3600);g.uniform1f(u.cam,cam);g.uniform1f(u.fogA,c.amt*(o.won?.12:1));const WV=k==='haven'||k==='plein'&&window.__markt?.12:k==='lighthouse'&&alt(k)?.38:1;g.uniform1f(u.won,o.won&&o.out?WV:0);g.uniform1f(u.ray,c.ray?1:0);g.uniform1f(u.dark,o.dark||0);g.uniform1f(u.flick,still?0:1);g.uniform1f(u.out_,o.out?1:0);g.uniform1f(u.dof,o.dof||0);g.uniform1f(u.foc,X.depth(k,o.torch[0],Math.min(H-2,o.torch[1]+120)));
   g.uniform3fv(u.tint,c.tint);g.uniform3fv(u.fogC,o.won&&o.out?(WV<1?[.84,.80,.74]:[.95,.80,.62]):c.fog);g.uniform3f(u.torch,o.torch[0]/W,o.torch[1]/H,X.depth(k,o.torch[0],Math.min(H-2,o.torch[1]+120))+.10);g.uniform4fv(u.vw,view);{const q=new Float32Array(16);(o.acts||[]).slice(0,4).forEach((m,i)=>q.set(m,i*4));g.uniform4fv(u.A_,q)}{const q=new Float32Array(24);(o.rings||[]).slice(0,6).forEach((m,i)=>q.set(m,i*4));g.uniform4fv(u.R_,q)}g.uniform4f(u.mist,o.mist||0,o.torch[0]/W,(o.torch[1]+112)/H,o.clear||.3);g.uniform1f(u.wind,still?.15:(c.wind??1));g.uniform1f(u.sea,c.sea||0);g.uniform1f(u.nite,c.nite||0);g.uniform1f(u.rain,o.inside?0:(c.rain||0));g.uniform1f(u.flash,still?flash*.25:flash*(flash>.55&&flash<.72?.4:1)*(o.inside?.35:.8));g.uniform3fv(u.mul,c.mul||[1,1,1]);{const m=MOON[k];g.uniform3f(u.moon,m?m[0]:0,m?m[1]:0,o.mood==='night'&&m&&m[0]?1:0)}g.uniform4fv(u.L,a);g.uniform3fv(u.C,b);g.uniform2fv(u.Z,z);g.drawArrays(g.TRIANGLES,0,3);
   g.useProgram(pB);{const H=rt('h',Math.max(2,Wd>>1),Math.max(2,Hd>>1));blur(A,H,.45/Wd,.45/Hd);blur(H,B2,.8/w1,0);blur(B2,B,0,1.15/h1);blur(B,B2,1.15/w1,0);blur(B2,B,0,1.0/h1)}blur(B,D2,2/w2,0,.52);blur(D2,D,0,2.4/h2);blur(D,D2,2.2/w2,0);blur(D2,D,0,2.2/h2);
   g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,Wd,Hd);g.useProgram(pC);[[A,9,uC.sc],[B,10,uC.s1],[D,11,uC.s2]].forEach(([r,i,l])=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,r.t);g.uniform1i(l,i)});
