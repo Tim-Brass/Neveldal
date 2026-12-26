@@ -13,6 +13,7 @@ const CF={
  overlook:{sp:['sparrow'],g:[[430,820,700]],gulls:7,p:[]},
  lake:{duck:[[720,1290,470,520],46],jump:[[700,1300,400,480]],rise:[690,1300,380,560],frog:[[742,668,36,1],[655,662,34,1]],pool:[[800,640],[735,615]],dfly:3,gulls:2,swallow:2,sp:['sparrow'],g:[[420,760,850]],p:[[800,588,24]]},
  island:{fish:[[90,1440,845,985,70],7],duck:[[220,1300,880,930],84],jump:[[200,1350,860,960]],frog:[[632,813,34,-1],[1292,718,30,1],[494,748,34,1]],pool:[[660,860],[1210,770],[440,850]],dfly:4,gulls:2,flock:1},
+ werf:{sp:['sparrow','robin'],g:[[320,620,690],[380,700,860]],p:[[600,96,16]],gulls:7,flock:1},
  haven:{sp:['sparrow','sparrow'],g:[[420,980,760],[500,900,840]],p:[[860,410,16],[1072,416,14]],gulls:4,flock:1},
  plein:{sp:['sparrow','sparrow','robin'],g:[[640,900,600],[700,1000,770],[250,900,820]],p:[[470,357,18],[1250,372,18]],gulls:3,flock:1},
  smithy:{sp:['sparrow','robin'],g:[[260,560,760],[380,700,900]],p:[[78,430,22]]},
@@ -91,7 +92,7 @@ function dfly(g,s,col,t){g.save();g.scale(s,s);g.strokeStyle=col;g.lineCap='roun
 /* ---------- setting a scene ---------- */
 function perch(b,first){const P=c.p||[],use=P.length&&R()<(b.crow?1:.38);let t;if(b.crow)t=b.home;else if(use){const q=pick(P);if(!A.some(o=>o!==b&&o.on===q))t={x:q[0],y:q[1],s:q[2],on:q}}
  if(!t){const q=pick(c.g);t={x:r(q[0],q[1]),y:q[2]+r(-14,14)};t.s=hs(t.y)*.115}
- if(near(t.x,t.y,210)&&!b.crow){b.w=r(2,4);b.st='away';return}
+ if((near(t.x,t.y,210)||!t.on&&window.__bezet&&window.__bezet(t.x,t.y))&&!b.crow){b.w=r(2,4);b.st='away';return}
  b.on=t.on||null;b.to=t;b.s=t.s;if(first){b.x=t.x;b.y=t.y;b.st='sit'}else{b.x=t.x+(R()<.5?-1:1)*r(500,800);b.y=t.y-r(320,480);b.x0=b.x;b.y0=b.y;b.u=0;b.st='land'}b.dir=R()<.5?-1:1;b.t=r(.5,2);b.peck=0}
 function build(m){k=S.scene;mood=m;c={...CF[k]};if(m!=='day'){for(const q of['sp','gulls','swallow','flock','fly','dfly','rise'])delete c[q];if(m==='storm'){delete c.duck;delete c.fish;delete c.jump}else delete c.crow}A=[];F=[];RG=[];SPL=[];nextJump=T+r(3,7);nextRise=T+1;
  (c.sp||[]).forEach(n=>{const b={t:0,k:'bird',q:SPC[n],hop:0,sd:r(0,9)};A.push(b);perch(b,R()<.75);if(b.st!=='sit'){b.st='away';b.w=r(1,6)}});
