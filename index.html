@@ -3943,7 +3943,8 @@ let rl=26,rr=26,rt=0;const rand5=(w,hh)=>{if(performance.now()<rt)return;rt=perf
 /* where it lies, and where it points: at the edge of the picture, or a step on from where Wren stops */
 const plek=h=>{const r=h.r,s=h.st||[r[0]+r[2]/2,r[1]+r[3]];if(h.pijl)return h.pijl;if(r[0]<=4&&r[2]<110)return[34,Math.min(s[1],H-80)-26,180];if(r[0]+r[2]>=W-4&&r[2]<110)return[W-34,Math.min(s[1],H-80)-26,0];if(r[1]>=H-90)return[s[0],H-40,90];
  const dx=r[0]+r[2]/2-s[0],dy=r[1]+r[3]/2-s[1],d=Math.hypot(dx,dy)||1,k=Math.min(d,46);return[s[0]+dx/d*k,s[1]+dy/d*k-8,Math.round(Math.atan2(dy,dx)*57.3/90)*90]};
-const open5=h=>h.exit&&SC[h.exit.to]&&(!h.when||h.when());
+/* the turnings in the dark wood are choices, but they look like ways out all the same */
+const PAD5={links:1,recht:1,rechts:1,terug:1},open5=h=>(h.exit?SC[h.exit.to]:S.scene==='wood'&&PAD5[h.id])&&(!h.when||h.when());
 const e0=exits;exits=()=>{e0();const vis=started&&!D.open&&!FADE&&MP.hidden&&!POP&&!MG&&!CLIMB&&!PICK&&BK.hidden&&T>=HINT;PL.style.opacity=vis?1:0;PY.length=0;if(!started)return;
  const L5=SC[S.scene].hs.filter(open5),key=S.scene+lang+L5.map(h=>h.id+L(h.n)).join();if(key!==sleutel){sleutel=key;PL.innerHTML='';el.clear();for(const h of L5){const d=document.createElement('div');d.innerHTML='<svg viewBox="-19 -19 38 38"><g><path d="M-5 -10 L6 0 L-5 10" fill="none" stroke="#1c140a" stroke-opacity=".62" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -10 L6 0 L-5 10" fill="none" stroke="#ffe2a0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b></b>';d.lastChild.textContent=L(h.n);PL.appendChild(d);el.set(h.id,d)}}
  PL.classList.toggle('naam',!!window.MOB&&T<SHOW);
@@ -3951,8 +3952,8 @@ const e0=exits;exits=()=>{e0();const vis=started&&!D.open&&!FADE&&MP.hidden&&!PO
   const dicht=Math.hypot(S.x-(h.st||[x0])[0],(S.y-(h.st||[0,y0])[1])*1.5)<300,aan=HOV===h.id;d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=GOING&&GOING.id===h.id?1:aan?1:dicht?.95:weg>90?.5:.68;d.firstChild.style.transform=`rotate(${a}deg) scale(${aan?1.22:1})`;
   const b=d.lastChild,m=b.offsetWidth;b.style.left=Math.max(rl-18-x,Math.min(w-rr+18-m-x,-m/2))+'px';b.style.top=(Y>hh-64?-42:18)+'px';if(vis)PY.push([ox+x/k,oy+y/k,h,(window.MOB?30:24)/k])}};
 /* the arrow itself can be tapped, also where the way out behind it is narrow or just out of sight */
-const h0=hit;hit=(x,y)=>{let t=null,b=1;for(const[a,c,h,r]of PY){const q=Math.hypot(x-a,y-c)/r;if(q<b){b=q;t=h}}return t?{...t,kind:'exit'}:h0(x,y)};
-const l0=label;label=(t,...a)=>{HOV=t&&t.kind==='exit'?t.id:null;return l0(t,...a)}}
+const h0=hit;hit=(x,y)=>{let t=null,b=1;for(const[a,c,h,r]of PY){const q=Math.hypot(x-a,y-c)/r;if(q<b){b=q;t=h}}return t?(t.exit?{...t,kind:'exit'}:{...t,kind:'hs'}):h0(x,y)};
+const l0=label;label=(t,...a)=>{HOV=t&&(t.kind==='exit'||S.scene==='wood'&&PAD5[t.id])?t.id:null;return l0(t,...a)}}
 
 /* ---------- the drawn map: one old sheet, places appear on it once Wren has been there, and a red line runs along when you travel ---------- */
 {const VOL=['lighthouse','werf','tuig','grot','onder','schip','overlook','baai','haven','meadow','beekeeper','lake','island','village','smithy','plein','yard','tomb','crypt','toll','hut','crossroads','kar','mill','cave'];
