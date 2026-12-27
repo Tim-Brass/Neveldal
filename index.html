@@ -3045,7 +3045,7 @@ Object.assign(HC,{haven:[[430,40],[500,92],[560,140],[640,205],[760,300],[880,39
 SC.haven={bg:'bg_haven',n:['De haven','The harbour'],sc:[500,92,1000,480],out:1,walk:[],obst:[],occ:[],hs:[],lights:()=>[]};
 PLACE.haven=['Haven','Harbour'];MAPP.haven=[71,33];
 /* where every place lies on the painted map (picture points, 1536 x 958) */
-{const PXM={orchard:[238,190],meadow:[432,220],lighthouse:[650,162],lamproom:[785,190],overlook:[925,172],beekeeper:[112,390],lake:[340,372],island:[484,345],toll:[232,540],village:[715,468],haven:[1090,314],werf:[1035,150],smithy:[925,478],marsh:[128,762],wood:[398,590],hut:[552,655],crossroads:[722,710],mill:[925,728],inmill:[1052,785],shaft:[1178,775],cave:[272,872],lair:[442,868],plein:[1180,420],yard:[1206,592],church:[1322,412],crypt:[1362,548],tomb:[1332,682]};for(const k in PXM)MAPP[k]=[PXM[k][0]/15.36,PXM[k][1]/9.58]}
+{const PXM={orchard:[238,190],meadow:[432,220],lighthouse:[650,162],lamproom:[785,190],overlook:[952,222],beekeeper:[112,390],lake:[340,372],island:[484,345],toll:[232,540],village:[715,468],haven:[1090,314],werf:[866,92],smithy:[925,478],marsh:[128,762],wood:[398,590],hut:[552,655],crossroads:[722,710],mill:[925,728],inmill:[1052,785],shaft:[1178,775],cave:[272,872],lair:[442,868],plein:[1180,420],yard:[1206,592],church:[1322,412],crypt:[1362,548],tomb:[1332,682]};for(const k in PXM)MAPP[k]=[PXM[k][0]/15.36,PXM[k][1]/9.58]}
 {const HD=new Image();const mk=()=>{if(!HD.src)HD.src='assets/hd_prop_ship.webp';return HD.complete&&HD.width?HD:IMG.prop_ship};
  /* The Morning Star at rest: she breathes on the swell, and the water breaks her up into light */
  SC.haven.post=()=>{const im=mk();if(!im||!im.width)return;const w_=560,h_=w_*im.height/im.width,x=1325+Math.sin(T*.23)*4,y=478+Math.sin(T*.7)*2.2,r=Math.sin(T*.52)*.008;
@@ -3879,6 +3879,8 @@ Object.assign(q('emmer'),{look:()=>OC()?[nar("De emmer is door de storm drie ste
 {const b=BLAAS.haven,g=["De noot vliegt over het water en komt niet terug. Bij deze zee is dat heel gewoon.","The note flies out over the water and doesn't come back. With this sea, that's quite normal."];Object.defineProperty(BLAAS,'haven',{configurable:true,enumerable:true,get:()=>OC()?b:g})}
 }
 
+/* NIEUWE PLEKKEN: the wharf on the headland, the cove and its neighbours at the foot of the cliff, nobody on top of anybody */
+{const P={werf:[850,106],overlook:[935,232],lamproom:[745,215],haven:[1097,335],plein:[1205,450],yard:[1215,618],baai:[1060,150],grot:[1155,64],onder:[1200,215]};for(const k in P)MAPP[k]=[P[k][0]/15.36,P[k][1]/9.58];Object.assign(SUBN,{baai:1,grot:1,onder:1})}
 /* ---------- a small soft arrow at every way out ---------- */
 {const PY=[],el=new Map();let sleutel='',HOV=null;
 const st=document.createElement('style');st.textContent=`#pijlen{position:absolute;inset:0;pointer-events:none;z-index:3;transition:opacity .5s;overflow:hidden}
