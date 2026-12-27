@@ -1762,6 +1762,10 @@ const WIJS=[1,3,2,0,2],TF=[293.7,349.2,440,523.3],KL=['#7fb0d8','#8fd0a0','#e8c4
 function hornGame(){let q=[],fl=[0,0,0,0],wait=0,bad=0,done=0;const nl=lang==='nl',toot=i=>{fl[i]=1;SOUND.on&&(note(TF[i],.5,.9),note(TF[i]*2,.16,.7),note(TF[i]/2,.2,.9))};
  mini({w:1100,h:600,title:["Het hoorntje","The little horn"],help:["Vier tonen, van laag naar hoog. De mist kent maar één wijsje, en dat telt vijf tonen.","Four notes, from low to high. The mist knows only one tune, and it is five notes long."],
   draw(g,dt){const im=IMG.bg_marsh;g.drawImage(im,180,260,1100,600,0,0,1100,600);g.fillStyle='rgba(6,18,24,.40)';g.fillRect(0,0,1100,600);rand(g,1100,600,.75);const ic=IMG.icon_hoorn;gloed(g,550,150,230,'255,214,140',.20+.25*Math.max(...fl));if(ic){g.save();g.translate(550,150);g.rotate(Math.sin(T*1.2)*.03-.12*Math.max(...fl));g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.shadowOffsetY=10;g.drawImage(ic,-130,-130,260,260);g.restore()}
+   /* whoever found Ottilie's sheet has it at hand */
+   if(F().lint){g.save();g.translate(885,150);g.rotate(.035);g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=18;g.shadowOffsetY=8;const pq=g.createLinearGradient(-165,-95,165,95);pq.addColorStop(0,'#f3e2b6');pq.addColorStop(1,'#d9bd82');g.fillStyle=pq;g.beginPath();g.roundRect(-165,-95,330,190,7);g.fill();g.shadowColor='transparent';g.fillStyle='#4a2d0a';g.font='italic 700 19px Alegreya, Georgia, serif';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(nl?'Alt: Ottilie':'Alto: Ottilie',-154,-72);
+    g.strokeStyle='#6b4a20';g.lineWidth=1.6;for(let k=0;k<5;k++){g.beginPath();g.moveTo(-145,-36+k*18);g.lineTo(145,-36+k*18);g.stroke()}
+    WIJS.forEach((n,i)=>{const X=-108+i*54,Y=[27,9,-9,-27][n],aan=i<q.length;g.save();g.translate(X,Y);g.fillStyle=aan?'#a8431a':'#2d1c0a';g.strokeStyle=g.fillStyle;g.lineWidth=3;g.beginPath();g.moveTo(10,-2);g.lineTo(10,-44);g.stroke();g.rotate(-.3);g.beginPath();g.ellipse(0,0,12,8.500,0,0,6.3);g.fill();g.restore();for(let k=0;k<=n;k++){g.fillStyle=aan?'#a8431a':'#5a3a14';g.beginPath();g.arc(X+(k-n/2)*10,66,3.4,0,6.3);g.fill()}});g.restore()}
    for(let i=0;i<4;i++){fl[i]=Math.max(0,fl[i]-dt*1.6);const c=['127,176,216','143,208,160','232,196,106','224,138,106'][i],x=190+i*240,y=430+Math.sin(T*1.3+i*1.7)*5,r=74+fl[i]*12;gloed(g,x,y,r*2.1,c,.28+.6*fl[i]);
     /* a marsh bubble: thin skin, coloured light inside, two reflections */
     const s=g.createRadialGradient(x,y+r*.25,r*.1,x,y,r);s.addColorStop(0,`rgba(${c},${.55+.4*fl[i]})`);s.addColorStop(.62,`rgba(${c},.26)`);s.addColorStop(.92,`rgba(${c},.5)`);s.addColorStop(1,'rgba(240,250,250,.85)');g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,6.3);g.fill();
@@ -3885,22 +3889,35 @@ const l0=label;label=(t,...a)=>{HOV=t&&t.kind==='exit'?t.id:null;return l0(t,...
  leesmoeras:[4,/hoe liep het af|trekt eraan, met iets wat|in elk belletje zit een woord/,/how did it end|pulls at it, with something|every bubble/i],
  klepel:[4,/oude klok zonder klepel|geen klepel|mist zijn klepel|naar de klepel/,/old bell (with no|without a|without its) clapper|has no clapper|missing its clapper|about the clapper/i],
  speeldoos:[4,/speeldoos/i,/music box/i],gerard:[4,/Gerard/,/Gerard/],duikpak:[4,/duikpak/i,/diving suit/i],
+ tolman:[2,/Tolman/,/Tollman/],elsje:[1,/Elsje/,/Elsie/],barend:[1,/Barend/,/Barend/],geertruida:[2,/Geertruida/,/Geertruida/],koopman:[1,/Stille Koopman/,/Silent Merchant/],florian:[4,/Fladderwiek/,/Flutterwing/],ebba:[4,/Ebba/,/Ebba/],zwavel:[4,/Zwavel/,/Brimstone/],vergissing:[4,/De Vergissing/,/The Mistake/],
  bladzijde:[4,/laatste bladzijde/i,/last page|final page/i]};
  const nu=()=>F().a5?5:F().a4?4:F().a3?3:F().a2?2:1;
- const W=()=>{if(!F().w){F().w={};for(const k in TW)if(TW[k][0]<nu())F().w[k]=1;if(S.got.bord)F().w.morgenster=F().w.avond=F().w.alwijn=1}return F().w};
+ const W=()=>{if(!F().w){F().w={};for(const k in TW)if(TW[k][0]<nu())F().w[k]=1;if(S.got.bord)F().w.morgenster=F().w.avond=F().w.alwijn=1}const w=F().w;if(!w._2){w._2=1;for(const k in TW)if(TW[k][0]<nu())w[k]=1}return w};
  const hoor=t=>{if(!t||!S||!S.f)return;const w=W();for(const k in TW)if(!w[k]&&(TW[k][1].test(t)||TW[k][2].test(t)))w[k]=1};
  const kent=k=>!!W()[k];window.__kent=kent;window.__TW=TW;
  /* the question, and what has to be known before it can be asked */
  const VR={"Hoe kom ik bij de Nevelmoeder?":'nevelmoeder',"Kent u de Nevelmoeder?":'nevelmoeder',"Mag ik dat hoorntje lenen?":'hoorntje',"Waarom lacht Bram nooit?":'bram',
   "Hebt u misschien een leeg potje?":()=>kent('glas')||F().brood,"Hoe krijg ik een klemmend vat open?":'vat',"Kent u een schip dat De Morgenster heet?":'morgenster',"Is het moeras hier dichtbij?":'moeras',
-  "Wat hebt u van Ottilie gekocht?":'zang',"Komt De Morgenster terug?":'morgenster',"Kende u meester Alwijn?":'alwijn',"Was u erbij, die avond in de kerk?":'avond',
+  "Wat hebt u van Ottilie gekocht?":'zang',"Komt De Morgenster terug?":'morgenster',"Kende u meester Alwijn?":'alwijn',"Was u erbij, die avond in de kerk?":'avond',"Waarom haalt u geen meel bij Barend?":'barend',
   "Wat hangt er onder uw boot?":'touwboot',"Wat heb je in die oude klok gestopt?":'inklok',"Hoe komen we de kerk in?":'hek',"Vertel eens over uw broer.":'broer',"Wat bent u kwijt?":()=>!kent('broer'),
   "De kerkdeur zit op slot.":'kerkdeur',"Mag ik opa's hoorntje uit elkaar halen?":'mondstuk',"Krijg jij dit mondstuk van het hoorntje af?":'mondstuk',"Mag ik het ontbijttouw lenen?":'klok',"Wie was Casper?":'casper',
   "Waar woonde Fenna?":'fenna',"Wilt u mij naar het eiland roeien?":'eiland',"Wie woonde er op het eiland?":'fenna',"Hoe vang je vuurvliegjes?":'vuurvlieg',"Wat zou een moeras willen hebben?":'leesmoeras',
   "Ik zoek de klepel van de kerkklok.":()=>kent('klepel')||F().lc_nul,"Waar is de speeldoos?":'speeldoos',"En de speeldoos?":'speeldoos',"Is dat Gerard, op het schilderij?":'gerard',"Mag ik het duikpak lenen?":'duikpak',
   "Ja. Voor de laatste bladzijde van Alwijn.":'bladzijde',"Bent u Casper?":'casper'};window.__VR=VR;
+ /* people have no name until you have met them: neighbours as soon as they speak, strangers once the name has been said */
+ const WIE={ottilie:[1,["Een oude vrouw met een oliekan","An old woman with an oil can"]],pim:[1,["Een jongen","A boy"]],mira:[1,["Een imker","A beekeeper"]],bram:[1,["Een smid","A blacksmith"]],joost:[1,["Een veerman","A ferryman"]],teun:[2,["Een bakker","A baker"]],
+  fog:[1,["Een gestalte van mist","A figure made of mist"],'nevelmoeder'],koopman:[1,["Een lange man in een lange jas","A tall man in a long coat"],'koopman'],tolman:[2,["Een heel grote man","A very large man"],'tolman'],elsje:[2,["Een oude vrouw met een pad","An old woman with a toad"],'elsje'],barend:[2,["Een man die niet slaapt","A man who doesn't sleep"],'barend'],geertruida:[2,["Een dame van mist","A lady made of mist"],'geertruida'],
+  florian:[4,["Een man met een vergiet op zijn hoofd","A man with a colander on his head"],'florian'],ebba:[4,["Een zeemeermin","A mermaid"],'ebba'],zwavel:[4,["Een oude draak","An old dragon"],'zwavel'],casper:[5,["Een man van mist","A man made of mist"],'casper']},WN={};
+ const ontm=()=>{if(!F().ontm){F().ontm={};for(const k in WIE)if(WIE[k][0]<nu())F().ontm[k]=1}return F().ontm};
+ const naam=k=>ontm()[k]&&(!WIE[k][2]||kent(WIE[k][2]));window.__naam=naam;window.__WIE=WIE;
+ for(const k in WIE){WN[k]=Array.isArray(NAME[k])?NAME[k]:[NAME[k],NAME[k]];const g=()=>S&&S.f&&!naam(k)?WIE[k][1]:WN[k];Object.defineProperty(NAME,k,{configurable:true,enumerable:true,get:g});if(NPC[k])Object.defineProperty(NPC[k],'n',{configurable:true,enumerable:true,get:g})}
+ /* the same goes for what belongs to them */
+ for(const[sc,id,k,n]of[['plein','kraamM','mira',["Honingkraam","Honey stall"]],['plein','kraamE','elsje',["Kruidenkraam","Herb stall"]],['plein','kraamJ','joost',["Viskraam","Fish stall"]],['plein','bordM','mira',["Schoolbord bij de honing","Blackboard by the honey"]],['plein','bordE','elsje',["Schoolbord bij de kruiden","Blackboard by the herbs"]],['plein','bordJ','joost',["Schoolbord bij de vis","Blackboard by the fish"]],['wood','hut','elsje',["Naar het huisje","To the cottage"]],['werf','tuig','vergissing',["Een vliegmachine","A flying machine"]]])
+  for(const h of SC[sc].hs.filter(q=>q.id===id)){const o=Object.getOwnPropertyDescriptor(h,'n'),v=()=>o.get?o.get.call(h):o.value,ok=()=>k==='elsje'||k==='vergissing'?kent(k):naam(k);Object.defineProperty(h,'n',{configurable:true,enumerable:true,get:()=>S&&S.f&&!ok()?n:v()})}
+ /* a place gets its name on the map once you have been there */
+ {const om=openMap;openMap=()=>{om();for(const b of MP.querySelectorAll('.nd.un')){[...b.childNodes].filter(q=>q.nodeType===3).forEach(q=>q.remove());b.setAttribute('aria-label',lang==='nl'?'Onbekende plek':'Unknown place')}}}
  const so=D.showOpts;D.showOpts=function(o){for(const q of o){const v=VR[q.t[0]];if(v&&!q.__v){q.__v=1;const c=q.c;q.c=()=>(!c||c())&&(typeof v==='function'?v():kent(v))}}return so.call(this,o)};
- const nx=D.next;D.next=function(...a){const r=nx.apply(this,a);if(this.open&&!this.opts){hoor($('dtext').textContent);hoor($('dname').textContent)}return r};
+ const nx=D.next;D.next=function(...a){const r=nx.apply(this,a);if(this.open&&!this.opts){hoor($('dtext').textContent);const c=this.cur;if(WIE[c]){ontm()[c]=1;$('dname').textContent=L(NAME[c])}else for(const k in WIE)if(!ontm()[k]&&$('dtext').textContent.startsWith(L(WN[k])))ontm()[k]=1}return r};
  new MutationObserver(()=>{if(!BK.hidden&&started)hoor(BK.textContent)}).observe(BK,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  const sg=showGoal;showGoal=()=>{sg();hoor($('goal').textContent)};
  /* Joost, for those who never heard that he has a brother */
@@ -3914,6 +3931,28 @@ const l0=label;label=(t,...a)=>{HOV=t&&t.kind==='exit'?t.id:null;return l0(t,...
  const o=titleScreen;titleScreen=()=>{const sv=loadSave();if(sv)klaar(sv.f);o();{const q=$('tOud');if(q){q.hidden=true;q.style.display='none'}}const nl=lang==='nl';for(let n=2;n<=5;n++){const b=$('tAkte'+n);if(!b||n<=open)continue;b.disabled=true;b.className='dicht';b.setAttribute('aria-label',nl?`Akte ${n}, gaat open als je akte ${n-1} hebt uitgespeeld`:`Act ${n}, opens when you have finished Act ${n-1}`);b.title=nl?`Speel eerst akte ${n-1} uit`:`Finish Act ${n-1} first`}
   if(open<5){const p=document.createElement('p');p.className='slotje';p.textContent=nl?`Akte ${open+1} gaat open als je akte ${open} hebt uitgespeeld.`:`Act ${open+1} opens when you have finished Act ${open}.`;$('title').querySelector('.row').after(p)}};
  document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#title .row button.dicht{opacity:.42;cursor:default;filter:saturate(.3)}#title .row button.dicht::before{content:"";display:inline-block;width:.62em;height:.5em;margin-right:.45em;border-radius:.1em;background:currentColor;box-shadow:0 -.24em 0 -.13em currentColor;vertical-align:.02em}#title p.slotje{font-size:.82em;opacity:.8;margin-top:.5em}'}))}
+
+/* ---------- on a phone everything goes in a bag, so that nothing lies over the way out ---------- */
+if(window.MOB){const st=document.createElement('style');st.textContent=`#bar{background:none!important;height:0!important;padding:0!important}
+#bTas{position:relative}#bTas img{width:34px;height:34px;object-fit:contain;display:block;margin:auto;pointer-events:none}#bTas.vol{border-color:var(--amber);box-shadow:0 0 12px rgba(232,162,58,.55)}
+#bTas i{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--amber);color:#1b1206;font:700 12px/18px Alegreya,Georgia,serif;text-align:center;padding:0 3px;box-sizing:border-box}#bTas.nieuw{animation:tasin .7s ease-out}
+@keyframes tasin{0%{transform:none}35%{transform:scale(1.28)}100%{transform:none}}@media (prefers-reduced-motion:reduce){#bTas.nieuw{animation:none}}
+#hand{display:none!important}#hand.aan{display:flex!important;align-items:center;gap:4px;width:auto!important;padding:0 10px 0 6px!important;border-color:var(--amber)!important}#hand img{width:34px;height:34px;object-fit:contain}#hand b{font-size:19px;line-height:1}
+#tasdicht{position:fixed;inset:0;z-index:6;display:none}#tasdicht.aan{display:block}
+#tas{position:fixed;z-index:7;right:calc(10px + var(--sr));top:60px;width:min(336px,calc(var(--vw) - 24px));max-height:calc(var(--vh) - 72px);overflow:auto;touch-action:pan-y;display:none;flex-direction:column;gap:8px;padding:10px;box-sizing:border-box;background:rgba(12,23,26,.95);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.55)}#tas.aan{display:flex}
+#tas #inv{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;height:auto;flex:none;overflow:visible}#tas #inv button{width:100%;height:auto;aspect-ratio:1;background:rgba(62,92,99,.3)}#tas #inv button.kies{border-color:var(--amber);background:rgba(232,162,58,.22)}#tas #inv .empty{display:block;grid-column:1/-1;padding:4px 2px}
+#tas>p{margin:0;font-weight:700;font-size:17px;text-align:center;min-height:1.2em}#tas #ipop{position:static;transform:none;flex-wrap:wrap;justify-content:center;gap:6px}#tas #ipop button{min-height:44px;padding:6px 16px;font-size:16px}`;document.head.appendChild(st);
+const mk=(t,id)=>{const e=document.createElement(t);e.id=id;return e},hud_=$('hud'),bt=mk('button','bTas'),hd=mk('button','hand'),pn=mk('div','tas'),bg=mk('div','tasdicht'),nm=document.createElement('p');bt.type=hd.type='button';
+hud_.insertBefore(bt,$('bHint'));hud_.insertBefore(hd,bt);$('app').append(bg,pn);pn.append(nm,$('inv'),$('ipop'));
+const nl=()=>lang==='nl',zeg=t=>{nm.textContent=t||(SEL?(nl()?'Combineren met wat?':'Combine it with what?'):(nl()?'In je tas':'In your bag'))};
+const open6=v=>{pn.classList.toggle('aan',v);bg.classList.toggle('aan',v);bt.setAttribute('aria-expanded',v);hideIpop();pn.querySelectorAll('.kies').forEach(b=>b.classList.remove('kies'));zeg()};
+let n0=0;const r0=renderInv;renderInv=()=>{r0();const n=S.inv.length;bt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10a6 6 0 0 1 12 0v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM9.5 4.500V4a2.500 2.500 0 0 1 5 0v.5M8.500 21v-5.500h7V21M9.500 10.500h5M6 13H3.500v6H6M18 13h2.500v6H18"/></svg>'+(n?`<i>${n}</i>`:'');bt.setAttribute('aria-label',nl()?`Tas, ${n} dingen`:`Bag, ${n} things`);bt.classList.toggle('vol',pn.classList.contains('aan'));if(n>n0&&started){bt.classList.remove('nieuw');void bt.offsetWidth;bt.classList.add('nieuw')}n0=n;
+ hd.classList.toggle('aan',!!SEL);if(SEL){hd.innerHTML='';const im=document.createElement('img');im.alt='';im.src=iconOf(SEL).src;const b=document.createElement('b');b.textContent='×';hd.append(im,b);hd.setAttribute('aria-label',(nl()?'Leg terug: ':'Put back: ')+L(ITEMS[SEL].n))}};
+const s0=showIpop;showIpop=(i,b)=>{s0(i,b);const p=$('ipop');p.style.left=p.style.top='';pn.querySelectorAll('.kies').forEach(q=>q.classList.remove('kies'));b.classList.add('kies');zeg(L(ITEMS[i].n));p.scrollIntoView({block:'nearest'});for(const x of p.children)x.addEventListener('click',()=>open6(false))};
+const c0=setSel;setSel=i=>{c0(i);open6(false)};
+const say0=D.say;D.say=function(...a){if(pn.classList.contains('aan'))open6(false);return say0.apply(this,a)};
+bt.onclick=e=>{e.stopPropagation();audioStart();if(!started||D.open||FADE)return;SOUND.play('ui',768,.7);open6(!pn.classList.contains('aan'))};hd.onclick=e=>{e.stopPropagation();setSel(null)};bg.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();open6(false)});bg.addEventListener('click',e=>e.stopPropagation());
+const om=openMap;openMap=()=>{open6(false);om()}}
 
 hud()}
 
