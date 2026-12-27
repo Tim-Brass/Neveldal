@@ -3865,6 +3865,56 @@ const e0=exits;exits=()=>{e0();const vis=started&&!D.open&&!FADE&&MP.hidden&&!PO
 const h0=hit;hit=(x,y)=>{let t=null,b=1;for(const[a,c,h,r]of PY){const q=Math.hypot(x-a,y-c)/r;if(q<b){b=q;t=h}}return t?{...t,kind:'exit'}:h0(x,y)};
 const l0=label;label=(t,...a)=>{HOV=t&&t.kind==='exit'?t.id:null;return l0(t,...a)}}
 
+/* ---------- Wren can only ask about what she has heard or read, and the acts open one by one ---------- */
+{const TW={ /* what there is to know: [act, dutch, english] */
+ nevelmoeder:[1,/Nevelmoeder/,/Fogmother/],moeras:[1,/moeras/i,/marsh/i],hoorntje:[1,/hoorntje van opa Toon/i,/Grandpa Toon's (little )?horn/i],
+ bram:[1,/Vroeger wel, zeggen ze|voor een smid die niet lacht/i,/Used to, they say|for a smith who doesn't laugh/i],
+ glas:[1,/Zonder glas|Glas moet je zelf/,/No glass|Without (any )?glass|have to find some glass/i],
+ vat:[1,/deksel zit al jaren klem|Muurvast\. Hier moet/,/lid has been stuck|Stuck (fast|solid)/i],
+ morgenster:[1,/Morgenster/,/Morning Star/],zang:[1,/Alt: Ottilie/,/Alto: Ottilie/],alwijn:[1,/Alwijn/,/Alwyn/],
+ avond:[1,/Vanavond in de kerk/,/Tonight in the church/],
+ touwboot:[2,/tweede touw|Afblijven van dat touw/,/second rope|Leave that rope alone/],
+ inklok:[2,/Er zit iets in\.|Ik voel iets van papier/,/There's something in it\.|I feel something like paper/],
+ hek:[2,/Gesloten wegens stilte/,/Closed (due to|because of|on account of|owing to) silence/i],
+ broer:[1,/broer/i,/brother|twin/i],casper:[2,/Casper/,/Casper/],
+ kerkdeur:[3,/duwt tegen de kerkdeur/,/push the church door/],
+ mondstuk:[2,/mondstuk is van zijn tuba|mondstuk is niet van de koe/,/mouthpiece is (from|off) his tuba|mouthpiece is not the cow's|mouthpiece isn't the cow's/i],
+ klok:[3,/gewicht aan een touw|iets aan wat echt zwaar is|begin van een plan/,/weight on a rope|something really heavy|beginning of a plan/i],
+ fenna:[4,/Fenna/,/Fenna/],eiland:[1,/eiland/i,/island/i],
+ vuurvlieg:[4,/licht dat niet brandt|Ze zijn nu links van je|zien het vlammetje/,/light that does not burn|now to your left|see the (little )?flame/i],
+ leesmoeras:[4,/hoe liep het af|trekt eraan, met iets wat|in elk belletje zit een woord/,/how did it end|pulls at it, with something|every bubble/i],
+ klepel:[4,/oude klok zonder klepel|geen klepel|mist zijn klepel|naar de klepel/,/old bell (with no|without a|without its) clapper|has no clapper|missing its clapper|about the clapper/i],
+ speeldoos:[4,/speeldoos/i,/music box/i],gerard:[4,/Gerard/,/Gerard/],duikpak:[4,/duikpak/i,/diving suit/i],
+ bladzijde:[4,/laatste bladzijde/i,/last page|final page/i]};
+ const nu=()=>F().a5?5:F().a4?4:F().a3?3:F().a2?2:1;
+ const W=()=>{if(!F().w){F().w={};for(const k in TW)if(TW[k][0]<nu())F().w[k]=1;if(S.got.bord)F().w.morgenster=F().w.avond=F().w.alwijn=1}return F().w};
+ const hoor=t=>{if(!t||!S||!S.f)return;const w=W();for(const k in TW)if(!w[k]&&(TW[k][1].test(t)||TW[k][2].test(t)))w[k]=1};
+ const kent=k=>!!W()[k];window.__kent=kent;window.__TW=TW;
+ /* the question, and what has to be known before it can be asked */
+ const VR={"Hoe kom ik bij de Nevelmoeder?":'nevelmoeder',"Kent u de Nevelmoeder?":'nevelmoeder',"Mag ik dat hoorntje lenen?":'hoorntje',"Waarom lacht Bram nooit?":'bram',
+  "Hebt u misschien een leeg potje?":()=>kent('glas')||F().brood,"Hoe krijg ik een klemmend vat open?":'vat',"Kent u een schip dat De Morgenster heet?":'morgenster',"Is het moeras hier dichtbij?":'moeras',
+  "Wat hebt u van Ottilie gekocht?":'zang',"Komt De Morgenster terug?":'morgenster',"Kende u meester Alwijn?":'alwijn',"Was u erbij, die avond in de kerk?":'avond',
+  "Wat hangt er onder uw boot?":'touwboot',"Wat heb je in die oude klok gestopt?":'inklok',"Hoe komen we de kerk in?":'hek',"Vertel eens over uw broer.":'broer',"Wat bent u kwijt?":()=>!kent('broer'),
+  "De kerkdeur zit op slot.":'kerkdeur',"Mag ik opa's hoorntje uit elkaar halen?":'mondstuk',"Krijg jij dit mondstuk van het hoorntje af?":'mondstuk',"Mag ik het ontbijttouw lenen?":'klok',"Wie was Casper?":'casper',
+  "Waar woonde Fenna?":'fenna',"Wilt u mij naar het eiland roeien?":'eiland',"Wie woonde er op het eiland?":'fenna',"Hoe vang je vuurvliegjes?":'vuurvlieg',"Wat zou een moeras willen hebben?":'leesmoeras',
+  "Ik zoek de klepel van de kerkklok.":()=>kent('klepel')||F().lc_nul,"Waar is de speeldoos?":'speeldoos',"En de speeldoos?":'speeldoos',"Is dat Gerard, op het schilderij?":'gerard',"Mag ik het duikpak lenen?":'duikpak',
+  "Ja. Voor de laatste bladzijde van Alwijn.":'bladzijde',"Bent u Casper?":'casper'};window.__VR=VR;
+ const so=D.showOpts;D.showOpts=function(o){for(const q of o){const v=VR[q.t[0]];if(v&&!q.__v){q.__v=1;const c=q.c;q.c=()=>(!c||c())&&(typeof v==='function'?v():kent(v))}}return so.call(this,o)};
+ const nx=D.next;D.next=function(...a){const r=nx.apply(this,a);if(this.open&&!this.opts){hoor($('dtext').textContent);hoor($('dname').textContent)}return r};
+ new MutationObserver(()=>{if(!BK.hidden&&started)hoor(BK.textContent)}).observe(BK,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ const sg=showGoal;showGoal=()=>{sg();hoor($('goal').textContent)};
+ /* Joost, for those who never heard that he has a brother */
+ {const t0=NPC.joost.talk;NPC.joost.talk=(...a)=>{const r=t0(...a),q=Array.isArray(r)&&r.find(x=>x&&x.opts),b=q&&q.opts.find(x=>x.t[0]==="Vertel eens over uw broer.");if(b)q.opts=[{t:["Wat bent u kwijt?","What have you lost?"],l:b.l},...q.opts];return r}}
+
+ /* the acts, one after the other: the next one opens when this one has been finished */
+ const SL='nevelval-open';let open=1;try{open=Math.max(1,Math.min(5,+localStorage.getItem(SL)||1))}catch(e){}
+ const zet=n=>{if(n>open){open=Math.min(5,n);try{localStorage.setItem(SL,open)}catch(e){}}};
+ const klaar=f=>{if(!f)return;const n=f.a5?5:f.a4?4:f.a3?3:f.a2?2:1;if(!f.solo)zet(n);if(n<=open&&f['einde'+(n===1?'':n)])zet(n+1)};
+ const sv0=save;save=()=>{sv0();klaar(S.f)};
+ const o=titleScreen;titleScreen=()=>{const sv=loadSave();if(sv)klaar(sv.f);o();{const q=$('tOud');if(q){q.hidden=true;q.style.display='none'}}const nl=lang==='nl';for(let n=2;n<=5;n++){const b=$('tAkte'+n);if(!b||n<=open)continue;b.disabled=true;b.className='dicht';b.setAttribute('aria-label',nl?`Akte ${n}, gaat open als je akte ${n-1} hebt uitgespeeld`:`Act ${n}, opens when you have finished Act ${n-1}`);b.title=nl?`Speel eerst akte ${n-1} uit`:`Finish Act ${n-1} first`}
+  if(open<5){const p=document.createElement('p');p.className='slotje';p.textContent=nl?`Akte ${open+1} gaat open als je akte ${open} hebt uitgespeeld.`:`Act ${open+1} opens when you have finished Act ${open}.`;$('title').querySelector('.row').after(p)}};
+ document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#title .row button.dicht{opacity:.42;cursor:default;filter:saturate(.3)}#title .row button.dicht::before{content:"";display:inline-block;width:.62em;height:.5em;margin-right:.45em;border-radius:.1em;background:currentColor;box-shadow:0 -.24em 0 -.13em currentColor;vertical-align:.02em}#title p.slotje{font-size:.82em;opacity:.8;margin-top:.5em}'}))}
+
 hud()}
 
 {const o=titleScreen;titleScreen=()=>{o();if(NEW)return;const b=document.createElement('button');b.type='button';b.id='tNieuw';b.className='main';b.textContent=lang==='nl'?'✦ Nieuw verhaal: akte 1':'✦ New story: act 1';b.onclick=()=>{audioStart();nieuw();titleScreen()};const r=$('title').querySelector('.row');r.insertBefore(b,r.firstChild)}}
