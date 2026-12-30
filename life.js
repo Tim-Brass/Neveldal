@@ -11,7 +11,7 @@ const CF={
  orchard:{sp:['robin','tit','sparrow','robin'],g:[[250,760,680],[560,900,820],[1180,1400,620]],p:[[198,418,20],[655,415,20],[1168,470,24]],fly:2,flock:1},
  beekeeper:{sp:['tit','robin'],g:[[380,760,790],[520,900,900]],p:[[1040,440,18]],fly:4},
  overlook:{sp:['sparrow'],g:[[430,820,700]],gulls:7,p:[]},
- lake:{duck:[[720,1290,470,520],46],jump:[[700,1300,400,480]],rise:[690,1300,380,560],frog:[[742,668,36,1],[655,662,34,1]],pool:[[800,640],[735,615]],dfly:3,gulls:2,swallow:2,sp:['sparrow'],g:[[420,760,850]],p:[[800,588,24]]},
+ lake:{duck:[[640,1310,418,450],34],jump:[[700,1300,400,480]],rise:[690,1300,370,455],frog:[[742,668,36,1],[655,662,34,1]],pool:[[800,640],[735,615]],dfly:3,gulls:2,swallow:2,sp:['sparrow'],g:[[420,760,850]],p:[[800,588,24]]},
  island:{fish:[[90,1440,845,985,70],7],duck:[[220,1300,880,930],84],jump:[[200,1350,860,960]],frog:[[632,813,34,-1],[1292,718,30,1],[494,748,34,1]],pool:[[660,860],[1210,770],[440,850]],dfly:4,gulls:2,flock:1},
  baai:{gulls:4},
  werf:{sp:['sparrow','robin'],g:[[320,620,690],[380,700,860]],p:[[600,96,16]],gulls:7,flock:1},
@@ -38,7 +38,7 @@ const lin=(g,x0,y0,x1,y1,...s)=>{const q=g.createLinearGradient(x0,y0,x1,y1);s.f
 const path=(g,p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=6)g.bezierCurveTo(p[i],p[i+1],p[i+2],p[i+3],p[i+4],p[i+5]);g.closePath()};
 const SPC={sparrow:{b:['#8d6a48','#6c4c30'],u:'#cfc3ae',h:'#7b7c78',w:'#5a3c24',k:'#3a3026',bar:'#e9ddc4'},robin:{b:['#7d6c55','#5d4e3c'],u:'#e6dfd0',h:'#75644e',w:'#54452f',k:'#3a3026',br:'#d9682a'},tit:{b:['#7f955a','#5d7444'],u:'#e8cf55',h:'#3f6fa3',w:'#4b7296',k:'#2b2f36',bar:'#eef2f4',ch:'#f2f4ee'},crow:{b:['#30353d','#14171c'],u:'#23272e',h:'#262b33',w:'#1b1f26',k:'#15171a',sh:'#5d6f8c'}};
 /* a bird that stands: 1 unit = its body length, feet at 0,0, looks to the right */
-function bird(g,s,q,o){const pk=o.peck||0;g.save();g.scale(s,s);g.lineCap='round';g.lineJoin='round';
+function bird(g,s,q,o){if(window.VOGEL5&&VOGEL5(g,s,q===SPC.robin?0:q===SPC.sparrow?1:q===SPC.tit?2:-1,(o.peck||0)>.45?1:0,0))return;const pk=o.peck||0;g.save();g.scale(s,s);g.lineCap='round';g.lineJoin='round';
  g.strokeStyle='#6a4a34';g.lineWidth=.045;g.beginPath();g.moveTo(-.02,-.26);g.lineTo(-.04,0);g.lineTo(.07,0);g.moveTo(.09,-.26);g.lineTo(.08,.01);g.lineTo(.19,.01);g.stroke();
  g.translate(0,-.42);g.rotate(pk*.75-.12);
  /* tail */g.fillStyle=q.w;g.save();g.translate(-.36,.02);g.rotate((o.tail||0)-.1);g.beginPath();g.moveTo(.08,-.09);g.lineTo(-.40,-.05);g.lineTo(-.42,.05);g.lineTo(.08,.09);g.fill();g.restore();
@@ -54,7 +54,7 @@ function bird(g,s,q,o){const pk=o.peck||0;g.save();g.scale(s,s);g.lineCap='round
  if(o.blink){g.strokeStyle='#1a1208';g.lineWidth=.025;g.beginPath();g.moveTo(.04,-.03);g.lineTo(.11,-.03);g.stroke()}else{ell(g,.075,-.035,.036,.036);g.fillStyle='#0d0a08';g.fill();ell(g,.087,-.048,.012,.012);g.fillStyle='#fff';g.fill()}
  g.restore()}
 /* a small bird on the wing; f = wing beat -1..1 */
-function flyer(g,s,q,f,tilt){g.save();g.scale(s,s);g.rotate(tilt||0);g.lineJoin='round';const wing=(a,col)=>{g.beginPath();g.moveTo(.16,-.04);g.quadraticCurveTo(.10,-.55*a,-.18,-.78*a);g.quadraticCurveTo(-.30,-.45*a,-.24,.0);g.closePath();g.fillStyle=col;g.fill();g.strokeStyle='rgba(15,9,4,.4)';g.lineWidth=.02;g.stroke()};
+function flyer(g,s,q,f,tilt){if(window.VOGEL5&&VOGEL5(g,s,q===SPC.robin?0:q===SPC.sparrow?1:q===SPC.tit?2:-1,f>0?2:3,tilt||0,f))return;g.save();g.scale(s,s);g.rotate(tilt||0);g.lineJoin='round';const wing=(a,col)=>{g.beginPath();g.moveTo(.16,-.04);g.quadraticCurveTo(.10,-.55*a,-.18,-.78*a);g.quadraticCurveTo(-.30,-.45*a,-.24,.0);g.closePath();g.fillStyle=col;g.fill();g.strokeStyle='rgba(15,9,4,.4)';g.lineWidth=.02;g.stroke()};
  wing(f*.9+.05,q.w);g.fillStyle=q.w;g.beginPath();g.moveTo(-.3,-.05);g.lineTo(-.66,-.08);g.lineTo(-.64,.08);g.lineTo(-.3,.07);g.fill();
  path(g,[-.40,.0,-.24,-.18,.18,-.20,.38,-.06,.44,.02,.36,.12,.2,.15,-.1,.2,-.3,.12,-.40,.0]);g.fillStyle=lin(g,0,-.18,0,.18,q.b[0],q.b[1],q.br||q.u);g.fill();ell(g,.36,-.05,.14,.13);g.fillStyle=q.h;g.fill();g.fillStyle=q.k;g.beginPath();g.moveTo(.47,-.07);g.lineTo(.62,-.02);g.lineTo(.47,.02);g.fill();wing(f,q.b[1]);g.restore()}
 /* gull: long bent wings, seen from the side and a little from below */
