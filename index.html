@@ -3153,7 +3153,7 @@ function startA5(){const nl=lang==='nl',keep=S.f&&S.f.einde4?S:null,base={solo:5
 window.__a5={startA5,vlucht,plank5,ork5,schip5,endA5,rek5,start5,landing};
 
 /* ---------- the cat, the Admiral, the crow, and the big things: boat, bell and empty wagon ---------- */
-const PX5={};for(const k of['dier_kat','dier_meeuw','dier_kraai','boot3','wagen3','klok3','vogels','kikker','ladder6','dieren2']){const i=PX5[k]=new Image();i.src='assets/'+k+'.webp'}
+const PX5={};for(const k of['dier_kat','dier_meeuw','dier_kraai','boot3','wagen3','klok3','vogels','kikker','ladder6','dieren2','zand7']){const i=PX5[k]=new Image();i.src='assets/'+k+'.webp'}
 const DC5=document.createElement('canvas');
 /* one picture out of a sheet, in the light of the moment */
 function dier5(k,n,x,y,h,flip,w,ch,voet,cut){const im=PX5['dier_'+k];if(!im.complete||!im.width)return;const m=SC[S.scene].out?moodOf():'day',tint=m==='night'?'rgba(16,26,62,.50)':m==='storm'?'rgba(24,36,54,.40)':MIST>.3?'rgba(126,142,150,.20)':OCHT()?'rgba(255,190,110,.10)':null;DC5.width=w;DC5.height=ch;const q=DC5.getContext('2d');q.drawImage(im,n%8*w,(n/8|0)*ch,w,ch,0,0,w,ch);if(tint){q.globalCompositeOperation='source-atop';q.fillStyle=tint;q.fillRect(0,0,w,ch)}const s=h/ch;cx.save();cx.translate(x,y);if(flip)cx.scale(-1,1);if(cut){cx.beginPath();cx.rect(-w*s,-h*2,2*w*s,h*2-cut);cx.clip()}cx.drawImage(DC5,-w*s/2,-h*voet,w*s,h);cx.restore()}
@@ -3722,7 +3722,7 @@ SC.onder.post=()=>{cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i
  if(k==='grot'&&(!F().vleugel4||F().pakt||!V4()))l.push({y:712,f:()=>{const im=mgi('duikpak');if(!im)return;const h=356,w_=h*im.width/im.height;cx.save();cx.translate(152,322);cx.rotate(Math.sin(T*.6)*.012);cx.strokeStyle='#3a2a1c';cx.lineWidth=5;cx.beginPath();cx.moveTo(0,-14);cx.lineTo(0,14);cx.stroke();cx.filter='brightness(.80)';cx.drawImage(im,-w_/2,4,w_,h);cx.restore()}});
  if(k==='werf'&&F().therm4&&!F().klepel4&&!FLYING()){l.push({y:31,f:()=>{const x=1062+Math.sin(T*.35)*16,y=392+Math.sin(T*.6)*10,s=vlieg7(cx,x,y,126,.95);if(!s)return;cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const u=(T*.55+i/16)%1,X=x+54+u*150+Math.sin(i*2.1)*12*u,Y=y-86+u*112+Math.sin(T*3+i)*5,r=8+u*46,g=cx.createRadialGradient(X,Y,0,X,Y,r),a=.20*Math.min(1,u*5)*(1-u);g.addColorStop(0,`rgba(255,${200-u*70|0},120,${a})`);g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.fillRect(X-r,Y-r,r*2,r*2)}cx.restore()}})}
  if(k==='haven'&&A5()&&OCH()&&!F().thuis5)l.push({y:752,f:()=>{schaduw7(cx,270,752,150,.45);for(const[n,x,y,w_]of[['kast',200,745,92],['kist',300,752,150],['stoel',345,700,96],['tuba',285,662,78],['kooi',385,756,58],['borden',215,622,60]]){const im=mgi('st_'+n);if(im){const h=w_*im.height/im.width;cx.drawImage(im,x-w_/2,y-h,w_,h)}}}});
- if(k==='werf')l.push({y:642,f:()=>{/* the top of the ladder down */const im=PX5.ladder6;if(!im||!im.width)return;const q=.46,x=1240+SX(1240,650);cx.save();cx.imageSmoothingQuality='high';cx.fillStyle='rgba(30,30,8,.20)';cx.beginPath();cx.ellipse(x+4,662,34,6,-.12,0,6.3);cx.fill();cx.drawImage(im,x-100*q,668-236*q,200*q,260*q);cx.restore()}})}}
+ if(k==='werf')l.push({y:560,f:()=>{/* the ladder down the cliff */const im=PX5.ladder6;if(!im||!im.width)return;cx.save();cx.imageSmoothingQuality='high';cx.drawImage(im,1345+SX(1412,640),512,140,250);cx.restore()}})}}
 const FLYING=()=>!!(MG&&MG.stand);
 SC.grot.post=()=>{cx.save();cx.translate(1252,190);cx.rotate(-.028);cx.textAlign='center';cx.textBaseline='middle';const a=lang==='nl'?['VERBODEN TE ROVEN','voeten vegen a.u.b.']:['NO PLUNDERING','please wipe your feet'];for(const[t,f,y]of[[a[0],'700 18.5px Alegreya, Georgia, serif',-12],[a[1],'italic 500 18px Alegreya, Georgia, serif',14]]){cx.font=f;cx.fillStyle='rgba(255,220,160,.25)';cx.fillText(t,0,y+1.2);cx.fillStyle='rgba(38,20,8,.90)';cx.fillText(t,0,y)}cx.restore()};
 
@@ -3841,7 +3841,8 @@ const pi7=[262,330,392,330];SC.onder.hs=[
  {id:'fiets9',a2:1,n:["Fiets","Bicycle"],r:[965,390,245,200],st:[1000,680],look:()=>[eb("Voor als het hier ooit droog wordt. Ik heb geen benen, maar je moet dromen hebben.","For when it dries out down here. I haven't got legs, but one must have dreams.")]}];
 SC.onder.enter=()=>{if(!F().on1){F().on1=1;save();D.say([nar("Onder water staat een huis. Of er ligt een half schip. Het hangt ervan af wie je het vraagt.","Under the water there stands a house. Or there lies half a ship. It depends on whom you ask."),eb("Voeten hoef je hier niet te vegen! Dat doet het water.","No need to wipe your feet here! The water does that.")])}};
 /* ---------- the ladder, on the edge of the yard ---------- */
-SC.werf.hs.push({...E('baai7',["Ladder naar de baai","Ladder to the cove"],[1160,575,110,100],[1130,655],'baai',470,700,()=>ER()),a2:1});
+{const x0=SC.werf.extra;SC.werf.extra=()=>[...(x0?x0():[]),[[1100,600],[1215,585],[1330,568],[1372,574],[1372,600],[1290,612],[1200,650],[1100,680]]]}
+SC.werf.hs.push({...E('baai7',["Ladder naar de baai","Ladder to the cove"],[1370,515,90,245],[1318,586],'baai',470,700,()=>ER()),a2:1});
 
 /* ---------- the smith, the professor and the mill ---------- */
 layer(NPC.bram,'talk',()=>!(sp7()&&!F().brv)?undefined:(F().brv=1,save(),[w("Hebt u een veer? Voor een vliegtuig.","Have you got a spring? It's for a flying machine."),br("Een veer? HA! Voor een vliegtuig? Daar is er maar één van! Die heb ik zelf gemaakt!","A spring? HA! For a flying machine? There's only one of those! I made it myself!"),w("Mag ik hem hebben?","May I have it?"),br("Hij zit in een speeldoos. En die zat op het schip van Casper!","It's in a music box. And that was on Casper's ship!"),nar("Zijn hamer blijft even in de lucht hangen.","For a moment his hammer hangs in the air."),br("Wat van dat schip is gevallen, heeft de eb meegenomen. Kijk eens in de baai, onder de klif. Pas op de ladder. Die heb ik NIET gemaakt!","Whatever fell off that ship, the ebb took away. Have a look in the cove, below the cliff. Mind the ladder. I did NOT make that one!")]));
@@ -4150,6 +4151,9 @@ const deken5=new Image();deken5.src='assets/deken5.webp';
  cx.save();cx.translate(X0,0);cx.save();cx.beginPath();cx.moveTo(740,440);cx.lineTo(836,440);cx.lineTo(838,505);cx.quadraticCurveTo(862,520,884,560);cx.lineTo(884,610);cx.lineTo(740,610);cx.clip();cx.fillStyle='rgba(40,20,8,.28)';cx.beginPath();cx.ellipse(806,566,40,9,.1,0,6.3);cx.fill();cx.translate(772,BY5);cx.rotate(-Math.PI/2+.10);cx.translate(0,h);cx.drawImage(c,-V.fx*s,-V.fy*s,c.width*s,c.height*s);cx.restore();
  if(deken5.width){const br=(1+.10*a);for(let x=0;x<196;x+=2){const u=x/196,b=(50*Math.pow(Math.sin(Math.PI*Math.min(1,u*.86+.14)),.9)*(1-.6*u)+9*Math.exp(-Math.pow((u-.86)/.07,2)))*br;cx.drawImage(deken5,x*2,0,4,128,808+x,536-b,2.6,64+b+.6);cx.drawImage(deken5,x*2,128,4,212,808+x,600,2.6,106)}}
  cx.restore()}})}}
+
+/* the big shell is part of the painting: once it has been taken, sand lies there */
+{const g=SC.baai.ground;SC.baai.ground=()=>{g&&g();const im=PX5.zand7;if(im&&im.width&&(F().net4||has('schelp')))cx.drawImage(im,170+SX(245,890)-SX(1137,600),825,150,110)}}
 
 /* ---------- Wren can only ask about what she has heard or read, and the acts open one by one ---------- */
 {const TW={ /* what there is to know: [act, dutch, english] */
