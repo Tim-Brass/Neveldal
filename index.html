@@ -184,7 +184,7 @@ function camera(dt){const a=cv.width/cv.height||1.5,mw=W/FX.ZOOM,mh=H/FX.ZOOM;le
  let tx=W/2,ty=H/2,tz=1;if(started){const hh=hs(S.y);tx=S.x;ty=S.y-hh*.62;
   if(D.open){if(Hh.talkTo)Hh.cw=Hh.talkTo;else{const n=npcsHere().find(n=>n.k===D.cur);if(n&&Math.abs(n.x-S.x)<700)Hh.cw=[n.x,n.y]}}else Hh.cw=null;
   if(D.open&&Hh.cw){const tt=Hh.cw;tx=(S.x+tt[0])/2;ty=(S.y+tt[1])/2-hh*.42;tz=Math.max(1,Math.min(1.55,h/(hh*1.9),w/(Math.abs(S.x-tt[0])*1.5+hh)));/* both heads stay in the picture, however tall the other one is */const q=tt;let top=S.y-hh*1.05,laag=S.y;for(const n of npcsHere())if(Math.abs(n.x-q[0])<150&&Math.abs(n.y-q[1])<90){top=Math.min(top,n.y-hs(n.y)*n.v.hf*1.06-(n.v.float?32:0));laag=Math.max(laag,n.y)}tz=Math.max(1,Math.min(tz,h*.84/(laag-top)));ty=Math.min(ty,top-h/tz*.09+h/tz/2);/* a small drag on the click must not push them out */CAM.px=CAM.py=0}
-  if(S.scene!==SEE.k){SEE.k=S.scene;SEE.t=T;SEE.s=T}if(Hh.path.length||D.open||PICK||DRAG||MG)SEE.s=T;if(!D.open&&S.scene==='lighthouse'){ty=Math.min(ty,S.y+84-h/2)}
+  if(S.scene!==SEE.k){SEE.k=S.scene;SEE.t=T;SEE.s=T}if(Hh.path.length||D.open||PICK||DRAG||MG)SEE.s=T;if(!D.open&&S.scene==='lighthouse'){ty=Math.min(ty,S.y+84-h/2)}if(!D.open&&S.scene==='inmill'&&S.f.a2&&!S.f.v_barend)ty=Math.max(h/2,S.y+26-h/2)
   if(D.open)ty+=mw/a*(D.opts?.24:.13);tx+=CAM.px;ty+=CAM.py;if(Hh.path.length&&!DRAG){CAM.px*=Math.exp(-dt*2);CAM.py*=Math.exp(-dt*2)}}
  CAM.near+=((tz>1.02?1:0)-CAM.near)*Math.min(1,dt*2.4);
  const k=dt?Math.min(1,dt*(DRAG?14:2.3)):1;CAM.z+=(tz-CAM.z)*(dt?Math.min(1,dt*2.2):1);if(POP&&dt)tx=CAM.x,ty=CAM.y;
@@ -4137,7 +4137,7 @@ const w0=doWith;doWith=(t,item)=>{BIJ=item;try{return w0(t,item)}finally{BIJ=nul
 {const c0=combine;combine=(a,b)=>{doel={p:[S.x,S.y-hs(S.y)*1.02],sc:S.scene};H5=1;try{return c0(a,b)}finally{H5=0}}}}
 
 /* ---------- the people you only half see: the miller's foot, the baker's hand ---------- */
-{const E9={};for(const n of['luik','hand','voet'])ASSET('em_'+n+'.webp').then(u=>{const i=new Image();i.onload=()=>E9[n]=i;i.src=u}).catch(()=>{});
+{const E9={};for(const n of['luik','hand'])ASSET('em_'+n+'.webp').then(u=>{const i=new Image();i.onload=()=>E9[n]=i;i.src=u}).catch(()=>{});
 const nr=(a,b,v)=>a+(b-a)*Math.min(1,DT*v);
 /* the baker's hatch and his hand: it waits, palm up, as long as there is something to trade. The apples have their own painted film */
 const HD={u:0,brood:0};{const b0=SC.village.hs.find(h=>h.id==='stall');for(const k of['with','act']){const f0=b0[k];b0[k]=it=>{const v=F().hadbrood,m=k==='with'?it==='coin':!has('apple'),r=f0(it);return r}}}
@@ -4148,7 +4148,11 @@ const bakker=l=>l.push({y:1,f:()=>{const im=E9.luik;if(!im)return;const X=1452+S
  const hx=rx-w+uit,hy=Y+(100-55)*k+wip;if(HD.brood>0&&HD.brood<=4.3){cx.drawImage(h,hx,hy,w,hh);const b=iconOf('bread');if(b&&b.width)cx.drawImage(b,hx+4,hy+hh*.18,30,30*b.height/b.width)}else cx.drawImage(h,hx,hy,w,hh);cx.restore()}});
 
 /* the miller's foot, over the edge of the great gear */
-const voet=l=>l.push({y:1,f:()=>{const v=E9.voet;if(!v)return;const sl=F().slaapt,X=478+SX(478,300),Y=101,w=61,h=w*v.height/v.width,a=sl?Math.sin(T*.9)*.012:Math.sin(T*1.25)*.055+(Math.sin(T*.37)>.8?Math.sin(T*9)*.05:0);cx.save();cx.translate(X+w*.18,Y+8);cx.rotate(a);cx.fillStyle='rgba(20,10,4,.28)';cx.save();cx.translate(5,7);cx.filter='blur(4px)';cx.beginPath();cx.ellipse(-4,h*.44,w*.36,h*.42,.25,0,6.3);cx.fill();cx.restore();cx.filter='brightness(.82) saturate(.95)';cx.drawImage(v,-w*.72,-8,w,h);cx.filter='none';cx.restore()}});
+const B4=new Image();
+/* Barend on the great gear, painted: the leg dangles from under his trouser, his belly goes up and down */
+const voet=l=>l.push({y:1,f:()=>{if(!B4.src)B4.src='assets/barend4.webp';if(!B4.complete||!B4.width)return;const sl=F().slaapt,q=.5,X=190+SX(478,200),a=(sl?Math.sin(T*.8)*.012:Math.sin(T*1.15)*.034+(Math.sin(T*.37)>.86?Math.sin(T*8)*.022:0)),b=1+.030*(.5+.5*Math.sin(T*(sl?1.1:1.5)));cx.save();cx.translate(X,0);cx.scale(q,q);
+ cx.save();cx.translate(566,172);cx.rotate(a);cx.drawImage(B4,650,0,175,240,430-566,155-172,175,240);cx.restore();
+ cx.drawImage(B4,0,0,650,230,500,10,650,230);cx.save();cx.translate(745,172);cx.scale(1,b);cx.drawImage(B4,0,240,160,130,0,50-172,160,130);cx.restore();cx.restore()}});
 
 /* the Tollman comes out of his booth: a painted film */
 {const bel=SC.toll.hs.find(h=>h.id==='bel'),a0=bel.act;bel.act=()=>{const v=F().bel||F().tol,r=a0();if(!v&&r)r.unshift({fn:()=>PLAAT.speel('tolman',[[0,0],[1,2.1],[2,3.8],[3,5.6]])});return r}}
